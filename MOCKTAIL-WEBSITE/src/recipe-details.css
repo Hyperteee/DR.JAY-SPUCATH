@@ -1,0 +1,33 @@
+.feature-card{display:block;width:100%;padding:0;border:0;text-align:left;font:inherit;cursor:pointer}
+.recipe-dialog{max-height:min(88vh,850px);overflow:auto}
+.dialog-content{padding:32px clamp(22px,5vw,50px) 42px}
+.dialog-heading{padding:12px 0 24px;border-bottom:1px dotted #d9dfda}
+.dialog-heading h2{font:500 clamp(27px,4vw,38px)/1.15 'Playfair Display';margin:10px 0}
+.recipe-meta{font-size:11px;color:#79867f}
+.recipe-section{padding:22px 0 18px;border-bottom:1px dotted #d9dfda}
+.recipe-section h3{font-size:18px;letter-spacing:2px;font-weight:600;margin:0 0 14px}
+.recipe-section ul,.recipe-section ol{list-style:none;padding:0;margin:0}
+.recipe-section li{font-size:14px;line-height:1.7;color:#33453c;margin:10px 0}
+.recipe-section ul label{display:flex;align-items:center;gap:12px;cursor:pointer}
+.recipe-section input[type=checkbox]{appearance:none;flex:0 0 19px;width:19px;height:19px;border:2px solid #37473e;border-radius:50%;margin:0;cursor:pointer}
+.recipe-section input[type=checkbox]:checked{background:#34493e;box-shadow:inset 0 0 0 4px #f9faf5}
+.recipe-section input:checked+span{text-decoration:line-through;color:#89968e}
+.directions-section{border:0}
+.directions-section ol{counter-reset:step}
+.directions-section ol li{counter-increment:step;display:grid;grid-template-columns:28px 1fr;gap:12px;margin:12px 0 17px}
+.directions-section ol li::before{content:counter(step) '.';font-weight:700;color:#24332f}
+.recipe-section .missing-detail{color:#818d86;font-style:italic;font-size:13px}
+@media(max-width:700px){.dialog-content{padding:25px 21px 30px}.recipe-dialog{max-height:90vh}.recipe-section li{font-size:13px}}
+.season-panel{max-width:760px;margin:0 auto 26px;padding:17px 20px;border-radius:20px;text-align:center}
+.season-tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:13px 0 8px}
+.season-tab{border:1px solid transparent;background:#ffffff8c;border-radius:99px;padding:10px 16px;font-size:10px;color:#69776f;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.season-tab span{margin-right:5px;color:#a6725e}
+.season-tab:hover{transform:translateY(-2px);background:#fff}
+.season-tab.active{background:#293a33;color:#fff}
+.season-panel p{font-size:10px;color:#7d8983;margin:8px 0 0}
+@media(max-width:700px){.season-panel{padding:15px 12px}.season-tabs{gap:4px}.season-tab{padding:9px 12px;font-size:9px}}
+.card-flavor{min-height:32px;margin:-7px 0 11px;color:#8a725f;font-size:9px;line-height:1.6}
+.card-season{margin:-5px 0 11px;color:#75877c;font-size:8px;font-weight:600;line-height:1.5}
+.flavor-box{margin-top:17px;padding:13px 15px;border-radius:14px;background:#eef3ee}
+.flavor-box>span{font-size:9px;letter-spacing:1px;color:#738279}
+.flavor-box p{margin:7px 0 0;color:#926b54;font-size:12px;line-height:1.65}
