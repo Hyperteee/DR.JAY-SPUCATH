@@ -1,0 +1,59 @@
+/* Soft, cloudy glass treatment for recipe browsing and the recipe sheet. */
+.recipe-card {
+  background: rgba(255, 255, 255, .66);
+  border: 1px solid rgba(255, 255, 255, .86);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  box-shadow: 0 12px 28px rgba(49, 72, 61, .07), inset 0 1px rgba(255, 255, 255, .9);
+}
+.recipe-card:hover, .recipe-card:focus-visible {
+  background: rgba(255, 255, 255, .78);
+  box-shadow: 0 20px 38px rgba(49, 72, 61, .13), inset 0 1px rgba(255, 255, 255, .96);
+}
+.recipe-dialog {
+  background: rgba(248, 250, 246, .86);
+  border: 1px solid rgba(255, 255, 255, .88);
+  backdrop-filter: blur(28px) saturate(1.22);
+  -webkit-backdrop-filter: blur(28px) saturate(1.22);
+  box-shadow: 0 32px 100px rgba(23, 42, 31, .32), inset 0 1px rgba(255, 255, 255, .95);
+}
+.dialog-content {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(221, 238, 228, .42), transparent 42%),
+    radial-gradient(ellipse at 100% 18%, rgba(243, 225, 210, .35), transparent 40%);
+}
+.dialog-heading {
+  border-radius: 18px;
+  padding: 18px 20px 21px;
+  background: rgba(255, 255, 255, .42);
+  border: 1px solid rgba(255, 255, 255, .78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.recipe-section {
+  margin-top: 14px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .85);
+}
+.directions-section { border: 1px solid rgba(255, 255, 255, .78); }
+.recipe-section ul li {
+  padding: 4px 8px;
+  border-radius: 10px;
+  transition: background-color .18s ease;
+}
+.recipe-section ul li:hover { background: rgba(255, 255, 255, .48); }
+.recipe-section ol li { padding: 7px 8px; border-radius: 11px; }
+.recipe-section ol li:hover { background: rgba(255, 255, 255, .34); }
+@media (prefers-contrast: more) {
+  .recipe-card, .recipe-dialog, .dialog-heading, .recipe-section {
+    background: #fff;
+    border-color: rgba(36, 51, 47, .34);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

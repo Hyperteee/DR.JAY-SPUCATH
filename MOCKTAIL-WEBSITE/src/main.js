@@ -1,5 +1,7 @@
 import './style.css'
 import './recipe-details.css'
+import './glass-panels.css'
+import './motion.css'
 import recipeData from './recipes.json'
 import { recipeImages } from './recipe-images.js'
 
@@ -75,6 +77,7 @@ document.querySelector('#app').innerHTML = `
       <div class="section-heading"><div><span class="eyebrow">THE STILLROOM INDEX · ${recipes.length} RECIPES</span><h2>Something lovely<br><em>is always pouring.</em></h2></div><p>Find a seasonal favourite, then mix it up at home with the full recipe.</p></div>
       <div class="season-panel glass"><span class="eyebrow">POURS FOR EVERY SEASON</span><div class="season-tabs" role="group" aria-label="Filter by season"><button class="season-tab active" data-season="All">All seasons</button><button class="season-tab" data-season="Spring"><span>✿</span> Spring</button><button class="season-tab" data-season="Summer"><span>☼</span> Summer</button><button class="season-tab" data-season="Autumn"><span>❧</span> Autumn</button><button class="season-tab" data-season="Winter"><span>❄</span> Winter</button></div><p id="season-caption">Explore every zero-proof recipe in the collection.</p></div>
       <div class="toolbar glass"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search a drink, fruit, or feeling…" aria-label="Search mocktail recipes"></label><div class="filters" role="group" aria-label="Filter recipes"><button class="filter active" data-filter="All">All flavours</button><button class="filter" data-filter="Fruit-forward">Fruit</button><button class="filter" data-filter="Citrus">Citrus</button><button class="filter" data-filter="Botanical">Botanical</button><button class="filter" data-filter="Sparkling">Sparkling</button><button class="filter" data-filter="Creamy">Creamy</button></div></div>
+      <div class="featured-heading"><div><span class="eyebrow" id="popular-eyebrow">POPULAR PICKS · ALL SEASONS</span><h3 id="popular-title">Top 3 mocktails</h3></div><span>Ranked favourites</span></div>
       <div class="featured-grid" id="featured"></div>
       <div class="catalog-head"><div><span class="eyebrow">THE COMPLETE RECIPE INDEX</span><h3>Every pour, in one place</h3></div><span id="count" class="count">${recipes.length} recipes</span></div>
       <div class="recipe-grid" id="recipes"></div>
@@ -87,11 +90,43 @@ document.querySelector('#app').innerHTML = `
       <dialog id="recipe-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="dialog-category"></span><h2 id="dialog-title"></h2><span class="recipe-meta" id="dialog-meta"></span><div class="flavor-box"><span>รสชาติโดยประมาณ</span><p id="dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="dialog-directions"></ol></section></div></dialog>
 `
 
-const featuredNames = ['Amazing Non Alcoholic Peach Bellini Mocktail','Non-Alcoholic Cucumber Gimlet Mocktail','Refreshing Paloma Mocktail Recipe to Brighten Your Day']
-document.querySelector('#featured').innerHTML = featuredNames.map((name, i) => `<button class="feature-card" data-name="${esc(name)}"><img src="${photoFor(name)}" alt="${esc(name)}"/><span class="feature-wash"></span><span class="feature-meta"><small>STILLROOM FAVOURITE · 0${i+1}</small><b>${esc(name)}</b><i>${flavorNotes(name).join(' · ')}</i></span></button>`).join('')
-document.querySelectorAll('.feature-card').forEach(card => card.addEventListener('click', () => openRecipe(card.dataset.name)))
+const popularBySeason = {
+  All: ['Classic Mojito Mocktail Recipe: Easy and Refreshing','Orange Creamsicle Shirley Temple Drink','Easy Non Alcoholic Mimosa Mocktail'],
+  Spring: ['Non-Alcoholic Cucumber Gimlet Mocktail','How To Make Matcha Mojito Mocktail in Only 10 Minutes','Green Cucumber Mocktail'],
+  Summer: ['Amazing Non Alcoholic Peach Bellini Mocktail','Refreshing Paloma Mocktail Recipe to Brighten Your Day','How to Make Easy Summer Sunrise Mocktail at Home?'],
+  Autumn: ['Pumpkin Pie Martini Mocktail','«Black Mocktail» - Signature Collection','«New Fashioned» Drink – Signature Collection'],
+  Winter: ['Pumpkin Pie Martini Mocktail','Non Alcoholic Eggnog Mocktail Recipe','Coquito Mocktail Recipe']
+}
+const renderFeatured = (season = 'All') => {
+  const names = popularBySeason[season] || popularBySeason.All
+  document.querySelector('#popular-eyebrow').textContent = season === 'All' ? 'MOST POPULAR · ALL SEASONS' : `SEASONAL FAVOURITES · ${season.toUpperCase()}`
+  document.querySelector('#popular-title').textContent = season === 'All' ? 'All-time top 3 mocktails' : `Top 3 ${season} mocktails`
+  document.querySelector('#featured').innerHTML = names.map((name, i) => `<button class="feature-card reveal-on-scroll" data-name="${esc(name)}"><img src="${photoFor(name)}" alt="${esc(name)}"/><span class="feature-wash"></span><span class="rank-badge">TOP ${i+1}</span><span class="feature-meta"><small>${season === 'All' ? 'ALL SEASONS · FAMOUS MOCKTAILS' : `${season.toUpperCase()} · SEASONAL PICK`}</small><b>${esc(name)}</b><i>${flavorNotes(name).join(' · ')}</i></span></button>`).join('')
+  document.querySelectorAll('.feature-card').forEach((card, i) => {
+    card.style.setProperty('--reveal-delay', `${i * 90}ms`)
+    revealObserver?.observe(card)
+    if (!revealObserver) card.classList.add('is-visible')
+    card.addEventListener('click', () => openRecipe(card.dataset.name))
+  })
+}
 
 const grid = document.querySelector('#recipes')
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const revealObserver = 'IntersectionObserver' in window && !prefersReducedMotion
+  ? new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        revealObserver.unobserve(entry.target)
+      }
+    }), { threshold: 0.12, rootMargin: '0px 0px -28px 0px' })
+  : null
+document.querySelectorAll('.section-heading,.season-panel,.toolbar,.featured-grid,.ritual,.about').forEach((item, index) => {
+  item.classList.add('reveal-on-scroll')
+  item.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 75}ms`)
+  revealObserver?.observe(item)
+  if (!revealObserver) item.classList.add('is-visible')
+})
+renderFeatured('All')
 const render = () => {
   const q = document.querySelector('#search').value.trim().toLowerCase()
   const selected = document.querySelector('.filter.active').dataset.filter
@@ -99,7 +134,14 @@ const render = () => {
   const results = recipes.filter(name => (selected === 'All' || category(name) === selected) && (season === 'All' || seasonFor(name) === season) && name.toLowerCase().includes(q))
   document.querySelector('#count').textContent = `${results.length} ${results.length === 1 ? 'recipe' : 'recipes'}`
   grid.innerHTML = results.map(name => { const i = recipes.indexOf(name); const cat = category(name); const season = seasonFor(name); return `<article class="recipe-card" tabindex="0" data-name="${esc(name)}"><div class="card-image"><img loading="lazy" src="${photoFor(name)}" alt="${esc(name)}"><span class="tag">${seasonLabel(season)}</span><button class="save" aria-label="Save ${esc(name)}">♡</button></div><div class="card-copy"><small>${cat.toUpperCase()} · ${String(i+1).padStart(2,'0')}</small><h4>${esc(name)}</h4><p class="card-season">Category · ${seasonLabel(season)}</p><p class="card-flavor">${flavorNotes(name).join(' · ')}</p><span class="card-link">View ingredients & directions <b>↗</b></span></div></article>` }).join('')
-  grid.querySelectorAll('.recipe-card').forEach(card => { card.addEventListener('click', () => openRecipe(card.dataset.name)); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openRecipe(card.dataset.name) }) })
+  grid.querySelectorAll('.recipe-card').forEach((card, index) => {
+    card.classList.add('reveal-on-scroll')
+    card.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 55}ms`)
+    revealObserver?.observe(card)
+    if (!revealObserver) card.classList.add('is-visible')
+    card.addEventListener('click', () => openRecipe(card.dataset.name))
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openRecipe(card.dataset.name) })
+  })
   grid.querySelectorAll('.save').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); btn.classList.toggle('saved'); btn.textContent = btn.classList.contains('saved') ? '♥' : '♡' }))
 }
 const dialog = document.querySelector('#recipe-dialog')
@@ -121,8 +163,23 @@ document.querySelectorAll('.season-tab').forEach(btn => btn.addEventListener('cl
   const season = btn.dataset.season
   document.querySelector('#season-caption').textContent = season === 'All' ? 'Explore every zero-proof recipe in the collection.' : seasonDescriptions[season]
   document.querySelector('.catalog-head h3').textContent = season === 'All' ? 'Every pour, in one place' : `${season} favourites`
+  renderFeatured(season)
   render()
 }))
+const heroArt = document.querySelector('.hero-art')
+if (heroArt && !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  heroArt.addEventListener('pointermove', event => {
+    const bounds = heroArt.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5
+    heroArt.style.setProperty('--pointer-x', `${x * 10}px`)
+    heroArt.style.setProperty('--pointer-y', `${y * 10}px`)
+  })
+  heroArt.addEventListener('pointerleave', () => {
+    heroArt.style.setProperty('--pointer-x', '0px')
+    heroArt.style.setProperty('--pointer-y', '0px')
+  })
+}
 dialog.querySelector('.close').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', e => { if(e.target === dialog) dialog.close() })
 render()

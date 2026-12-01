@@ -1,0 +1,44 @@
+@keyframes settle-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glass-open {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes backdrop-open { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ingredient-check { 0% { transform: scale(.84); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+.reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.75,.25,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+.hero-copy > * { animation: settle-in .65s both; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; }
+.hero-copy > :nth-child(3) { animation-delay: .16s; }
+.hero-copy > :nth-child(4) { animation-delay: .23s; }
+.hero-copy > :nth-child(5) { animation-delay: .3s; }
+.hero-art .halo { transform: translate(var(--pointer-x, 0), var(--pointer-y, 0)); transition: transform .35s ease-out; }
+.feature-card { overflow: hidden; isolation: isolate; }
+.feature-card::after { content: ''; position: absolute; inset: -40% auto -40% -70%; width: 36%; transform: rotate(18deg); background: linear-gradient(90deg, transparent, #ffffff32, transparent); transition: left .75s ease; pointer-events: none; z-index: 1; }
+.feature-card:hover::after { left: 140%; }
+.recipe-card .card-image img { transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.recipe-card:hover .card-image img { filter: saturate(1.08); }
+.recipe-card .tag { transition: transform .25s ease, background-color .25s ease; }
+.recipe-card:hover .tag { transform: translateY(-2px); background: #fff; }
+.save { transition: transform .2s ease, color .2s ease, background-color .2s ease; }
+.save:active { transform: scale(.88); }
+.save.saved { animation: ingredient-check .3s ease-out; }
+.button, .nav-cta { transition: transform .2s ease, box-shadow .25s ease, background-color .25s ease; }
+.button:hover, .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #26363024; }
+.season-tab:active { transform: scale(.96); }
+.season-tab.active { box-shadow: 0 5px 15px #293a3320; }
+.recipe-dialog[open] { animation: glass-open .24s ease-out both; }
+.recipe-dialog::backdrop { animation: backdrop-open .2s ease-out both; }
+.recipe-section input[type=checkbox] { transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+.recipe-section input[type=checkbox]:checked { animation: ingredient-check .24s ease-out; }
+.close { transition: transform .2s ease, background-color .2s ease; }
+.close:hover { transform: rotate(90deg); background: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .reveal-on-scroll { opacity: 1; transform: none; }
+}
