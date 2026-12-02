@@ -87,7 +87,7 @@ document.querySelector('#app').innerHTML = `
     <section class="about" id="about"><span class="eyebrow">A NOTE FROM THE STILLROOM</span><h2>Here’s to being <em>here.</em></h2><p>We believe the best drink is the one that lets you stay close to the moment. So we gathered a world of alcohol-free recipes—fruity, herbal, fizzy, familiar, surprising—and made them easy to find.</p><span class="signature">Pour slowly, live fully. <b>✳</b></span></section>
   </main>
   <footer><a class="brand" href="#top"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a><span>Made for the moments that matter.</span><span>Zero-proof recipe collection</span></footer>
-      <dialog id="recipe-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="dialog-category"></span><h2 id="dialog-title"></h2><span class="recipe-meta" id="dialog-meta"></span><div class="flavor-box"><span>รสชาติโดยประมาณ</span><p id="dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="dialog-directions"></ol></section></div></dialog>
+      <dialog id="recipe-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="recipe-cover"><img id="dialog-image" alt=""><span class="recipe-cover-wash"></span><span class="recipe-cover-label">STILLROOM · ZERO-PROOF RECIPE</span></div><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="dialog-category"></span><h2 id="dialog-title"></h2><span class="recipe-meta" id="dialog-meta"></span><div class="flavor-box"><span>รสชาติโดยประมาณ</span><p id="dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="dialog-directions"></ol></section></div></dialog>
 `
 
 const popularBySeason = {
@@ -147,6 +147,9 @@ const render = () => {
 const dialog = document.querySelector('#recipe-dialog')
 function openRecipe(name) {
   const data = recipeDetails[name]
+  const image = document.querySelector('#dialog-image')
+  image.src = photoFor(name)
+  image.alt = `${name} mocktail`
   document.querySelector('#dialog-title').textContent = name
   document.querySelector('#dialog-category').textContent = `${category(name)} · ZERO PROOF`
   document.querySelector('#dialog-meta').textContent = [servingsLabel(data?.servings), prepLabel(data?.prep)].filter(Boolean).join(' · ')
