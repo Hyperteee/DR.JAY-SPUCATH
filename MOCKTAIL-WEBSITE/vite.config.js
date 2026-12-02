@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS === 'true' ? '/Dr.jay_Spycath/' : '/',
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/DR.JAY-SPUCATH/' : '/',
   build: {
     rollupOptions: {
       input: {
