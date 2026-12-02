@@ -71,7 +71,7 @@ app.innerHTML = `
       </section>
     </dialog>
   </main>
-  <footer><a class="brand" href="/"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a><span>Made for the moments that matter.</span><a href="/#collection">Back to recipes ↑</a></footer>
+  <footer><a class="brand" href="${baseUrl}"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a><span>Made for the moments that matter.</span><a href="${baseUrl}#collection">Back to recipes ↑</a></footer>
   <dialog id="community-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="recipe-cover"><img id="community-dialog-image" alt=""><span class="recipe-cover-wash"></span><span class="recipe-cover-label">COMMUNITY · ZERO-PROOF RECIPE</span></div><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="community-dialog-season"></span><h2 id="community-dialog-title"></h2><span class="recipe-meta" id="community-dialog-meta"></span><div class="flavor-box"><span>Flavour notes</span><p id="community-dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="community-dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="community-dialog-directions"></ol></section></div></dialog>
   <div class="community-toast" id="community-toast" role="status" aria-live="polite"></div>
 `
