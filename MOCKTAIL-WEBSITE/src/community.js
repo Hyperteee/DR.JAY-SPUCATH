@@ -4,6 +4,8 @@ import './recipe-details.css'
 import './glass-panels.css'
 import './motion.css'
 import './community.css'
+import './theme.css'
+import { initThemeToggle } from './theme.js'
 import defaultPhoto from './assets/mocktails/peach-bellini.jpg'
 
 const STORE_KEY = 'stillroom-community-recipes-v1'
@@ -36,7 +38,7 @@ app.innerHTML = `
   <header class="nav glass community-nav">
     <a class="brand" href="${baseUrl}" aria-label="DR.JAY SPUCATH home"><span class="brand-mark">D</span><span>DR.JAY SPUCATH<small>ZERO-PROOF CLUB</small></span></a>
     <nav><a href="${baseUrl}">The collection</a><a class="current" href="${baseUrl}community.html">Community</a><a href="${baseUrl}#ritual">Our ritual</a></nav>
-    <a class="nav-cta" href="${baseUrl}#collection">Explore recipes <span>↗</span></a>
+    <div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-toggle-icon" aria-hidden="true">☾</span></button><a class="nav-cta" href="${baseUrl}#collection">Explore recipes <span>↗</span></a></div>
   </header>
   <main class="community-main">
     <section class="community-hero reveal-on-scroll is-visible">
@@ -76,6 +78,8 @@ app.innerHTML = `
   <dialog id="community-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="recipe-cover"><img id="community-dialog-image" alt=""><span class="recipe-cover-wash"></span><span class="recipe-cover-label">COMMUNITY · ZERO-PROOF RECIPE</span></div><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="community-dialog-season"></span><h2 id="community-dialog-title"></h2><span class="recipe-meta" id="community-dialog-meta"></span><div class="flavor-box"><span>Flavour notes</span><p id="community-dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="community-dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="community-dialog-directions"></ol></section></div></dialog>
   <div class="community-toast" id="community-toast" role="status" aria-live="polite"></div>
 `
+
+initThemeToggle()
 
 const grid = document.querySelector('#community-grid')
 const empty = document.querySelector('#empty-community')

@@ -1,0 +1,205 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e8eee9;
+  background: #171e1b;
+  --ink: #e8eee9;
+  --muted: #a6b2aa;
+  --glass: rgba(34, 44, 39, .72);
+  --line: rgba(224, 237, 228, .13)
+}
+
+:root[data-theme="dark"] body {
+  background: #171e1b;
+  color: #e8eee9
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid rgba(255, 255, 255, .68);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .48);
+  color: var(--ink);
+  box-shadow: 0 5px 18px rgba(36, 51, 47, .08), inset 0 1px rgba(255, 255, 255, .7);
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease, color .25s ease
+}
+
+.theme-toggle:hover {
+  transform: rotate(-10deg) scale(1.06)
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #a56f58;
+  outline-offset: 3px
+}
+
+.theme-toggle-icon {
+  font-size: 20px;
+  line-height: 1
+}
+
+:root[data-theme="dark"] .glass,
+:root[data-theme="dark"] .nav.glass,
+:root[data-theme="dark"] .season-panel.glass,
+:root[data-theme="dark"] .toolbar.glass,
+:root[data-theme="dark"] .float-card.glass {
+  background: rgba(34, 44, 39, .76);
+  border-color: rgba(221, 235, 225, .16);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .22), inset 0 1px rgba(255, 255, 255, .1)
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  border-color: rgba(221, 235, 225, .2);
+  background: rgba(38, 50, 44, .88);
+  color: #f4d7a2;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .22), inset 0 1px rgba(255, 255, 255, .1)
+}
+
+:root[data-theme="dark"] .nav nav,
+:root[data-theme="dark"] .hero-copy > p,
+:root[data-theme="dark"] .section-heading > p,
+:root[data-theme="dark"] .ritual-copy p,
+:root[data-theme="dark"] .about p,
+:root[data-theme="dark"] .community-hero > p,
+:root[data-theme="dark"] .local-note,
+:root[data-theme="dark"] .recipe-meta,
+:root[data-theme="dark"] .recipe-section li,
+:root[data-theme="dark"] .community-card-actions,
+:root[data-theme="dark"] .community-card-copy p,
+:root[data-theme="dark"] .community-card-link,
+:root[data-theme="dark"] .community-form .field,
+:root[data-theme="dark"] .recipe-form .field {
+  color: #b5c0b8
+}
+
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .card-season,
+:root[data-theme="dark"] .count,
+:root[data-theme="dark"] .source-note,
+:root[data-theme="dark"] .season-panel p,
+:root[data-theme="dark"] .featured-heading > span {
+  color: #9eada3
+}
+
+:root[data-theme="dark"] .recipe-card,
+:root[data-theme="dark"] .community-card,
+:root[data-theme="dark"] .empty-community {
+  background: rgba(39, 50, 44, .82);
+  border-color: rgba(222, 234, 225, .13);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .06)
+}
+
+:root[data-theme="dark"] .recipe-card:hover,
+:root[data-theme="dark"] .recipe-card:focus-visible {
+  background: rgba(46, 59, 52, .92)
+}
+
+:root[data-theme="dark"] .card-link,
+:root[data-theme="dark"] .community-card-link,
+:root[data-theme="dark"] .community-card-actions,
+:root[data-theme="dark"] .catalog-head {
+  border-color: rgba(223, 235, 226, .13)
+}
+
+:root[data-theme="dark"] .filter,
+:root[data-theme="dark"] .season-tab {
+  color: #bdc8c0
+}
+
+:root[data-theme="dark"] .filter:hover,
+:root[data-theme="dark"] .season-tab,
+:root[data-theme="dark"] .delete-recipe {
+  background: rgba(234, 242, 236, .08)
+}
+
+:root[data-theme="dark"] .filter.active,
+:root[data-theme="dark"] .season-tab.active,
+:root[data-theme="dark"] .community-card-actions .share-recipe {
+  background: #d5e4da;
+  color: #21322a
+}
+
+:root[data-theme="dark"] .search input,
+:root[data-theme="dark"] .recipe-form input,
+:root[data-theme="dark"] .recipe-form textarea,
+:root[data-theme="dark"] .recipe-form select,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field textarea,
+:root[data-theme="dark"] .field select {
+  background: rgba(15, 22, 18, .58);
+  border-color: rgba(218, 234, 222, .2);
+  color: #e8eee9
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #8d9b91
+}
+
+:root[data-theme="dark"] .flavor-box {
+  background: rgba(211, 228, 216, .1)
+}
+
+:root[data-theme="dark"] .flavor-box > span,
+:root[data-theme="dark"] .flavor-box p,
+:root[data-theme="dark"] .card-flavor {
+  color: #d0b49f
+}
+
+:root[data-theme="dark"] .ritual {
+  background: #202a24
+}
+
+:root[data-theme="dark"] .recipe-dialog,
+:root[data-theme="dark"] .share-dialog {
+  background: rgba(28, 37, 32, .96);
+  border-color: rgba(222, 235, 226, .18);
+  color: #e8eee9
+}
+
+:root[data-theme="dark"] .dialog-content {
+  background: radial-gradient(ellipse at 8% 0%, rgba(66, 97, 76, .18), transparent 42%), radial-gradient(ellipse at 100% 18%, rgba(142, 91, 64, .12), transparent 40%)
+}
+
+:root[data-theme="dark"] .dialog-heading,
+:root[data-theme="dark"] .recipe-section {
+  background: rgba(222, 236, 226, .045);
+  border-color: rgba(222, 236, 226, .13);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .04)
+}
+
+:root[data-theme="dark"] .dialog-heading h2,
+:root[data-theme="dark"] .recipe-section h3,
+:root[data-theme="dark"] .directions-section ol li::before,
+:root[data-theme="dark"] .featured-heading h3 {
+  color: #e8eee9
+}
+
+:root[data-theme="dark"] .recipe-section input[type="checkbox"] {
+  border-color: #a8bbb0
+}
+
+:root[data-theme="dark"] .recipe-section input[type="checkbox"]:checked {
+  background: #bdd5c4;
+  box-shadow: inset 0 0 0 4px #1c2520
+}
+
+:root[data-theme="dark"] footer {
+  color: #a6b2aa
+}
+
+@media (max-width: 700px) {
+  .nav-actions { gap: 7px }
+  .theme-toggle { width: 36px; height: 36px; flex-basis: 36px }
+  .theme-toggle-icon { font-size: 18px }
+}

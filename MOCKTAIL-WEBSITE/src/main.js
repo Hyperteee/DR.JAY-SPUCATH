@@ -3,6 +3,8 @@ import './brand.css'
 import './recipe-details.css'
 import './glass-panels.css'
 import './motion.css'
+import './theme.css'
+import { initThemeToggle } from './theme.js'
 import recipeData from './recipes.json'
 import { recipeImages } from './recipe-images.js'
 
@@ -61,7 +63,7 @@ document.querySelector('#app').innerHTML = `
   <header class="nav glass">
     <a class="brand" href="#top" aria-label="DR.JAY SPUCATH home"><span class="brand-mark">D</span><span>DR.JAY SPUCATH<small>ZERO-PROOF CLUB</small></span></a>
     <nav><a href="#collection">The collection</a><a href="${baseUrl}community.html">Community</a><a href="#ritual">Our ritual</a><a href="#about">About</a></nav>
-    <a class="nav-cta" href="#collection">Explore recipes <span>↗</span></a>
+    <div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-toggle-icon" aria-hidden="true">☾</span></button><a class="nav-cta" href="#collection">Explore recipes <span>↗</span></a></div>
   </header>
   <main id="top">
     <section class="hero">
@@ -92,6 +94,8 @@ document.querySelector('#app').innerHTML = `
   <footer><a class="brand" href="#top"><span class="brand-mark">D</span><span>DR.JAY SPUCATH<small>ZERO-PROOF CLUB</small></span></a><span>Made for the moments that matter.</span><span>Zero-proof recipe collection</span></footer>
       <dialog id="recipe-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="recipe-cover"><img id="dialog-image" alt=""><span class="recipe-cover-wash"></span><span class="recipe-cover-label">DR.JAY SPUCATH · ZERO-PROOF RECIPE</span></div><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="dialog-category"></span><h2 id="dialog-title"></h2><span class="recipe-meta" id="dialog-meta"></span><div class="flavor-box"><span>รสชาติโดยประมาณ</span><p id="dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="dialog-directions"></ol></section></div></dialog>
 `
+
+initThemeToggle()
 
 const popularBySeason = {
   All: ['Classic Mojito Mocktail Recipe: Easy and Refreshing', 'Orange Creamsicle Shirley Temple Drink', 'Easy Non Alcoholic Mimosa Mocktail'],
