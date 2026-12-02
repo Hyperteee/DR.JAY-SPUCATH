@@ -1,0 +1,749 @@
+#community-app {
+    min-height: 100vh;
+    color: var(--ink)
+}
+
+.community-nav {
+    margin-bottom: -84px
+}
+
+.community-nav .current {
+    color: var(--ink);
+    font-weight: 700
+}
+
+.community-main {
+    overflow: hidden
+}
+
+.community-hero {
+    max-width: 1180px;
+    min-height: 490px;
+    margin: 0 auto;
+    padding: 180px 40px 75px;
+    position: relative
+}
+
+.community-hero h1 {
+    font-size: clamp(54px, 7vw, 86px);
+    line-height: 1;
+    letter-spacing: -4px;
+    margin: 22px 0
+}
+
+.community-hero>p {
+    max-width: 430px;
+    color: #78847d;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px
+}
+
+.community-glow {
+    position: absolute;
+    right: 10%;
+    top: 145px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e4d6c7 0, #dce9df 54%, transparent 72%);
+    filter: blur(16px);
+    z-index: -1;
+    animation: glow 8s ease-in-out infinite alternate
+}
+
+.community-content {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 35px 28px 90px
+}
+
+.community-feed-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px
+}
+
+.community-feed-head h2 {
+    font: 500 29px/1.1 'Playfair Display';
+    margin: 8px 0 0;
+    color: var(--ink)
+}
+
+.local-note {
+    font-size: 9px;
+    color: #87928c
+}
+
+.community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px
+}
+
+.community-card {
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .66);
+    border: 1px solid #ffffffdf;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 28px #31483d10
+}
+
+.community-card-main {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    border: 0;
+    text-align: left;
+    color: inherit;
+    background: transparent;
+    cursor: pointer
+}
+
+.community-card-image {
+    height: 210px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e5eae4
+}
+
+.community-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease
+}
+
+.community-card-main:hover img {
+    transform: scale(1.045)
+}
+
+.community-card-image span {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 7px 10px;
+    border-radius: 99px;
+    font-size: 8px;
+    background: #ffffffd9;
+    backdrop-filter: blur(12px);
+    color: #52645a
+}
+
+.community-card-copy {
+    padding: 14px 8px 8px
+}
+
+.community-card-copy small {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    color: #95a099
+}
+
+.community-card-copy h3 {
+    font: 500 20px/1.25 'Playfair Display';
+    margin: 8px 0
+}
+
+.community-card-copy p {
+    min-height: 30px;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #92745f;
+    margin: 0 0 12px
+}
+
+.community-card-link {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #edf0ec;
+    padding-top: 10px;
+    color: #7a8980;
+    font-size: 9px
+}
+
+.community-card-link b {
+    color: #a7715a
+}
+
+.community-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px 14px;
+    border-top: 1px solid #f0f2ef;
+    font-size: 8px;
+    color: #859188
+}
+
+.community-card-actions .share-recipe {
+    margin-left: auto;
+    border: 0;
+    background: #293a33;
+    color: white;
+    border-radius: 99px;
+    padding: 8px 12px;
+    font-size: 8px;
+    cursor: pointer
+}
+
+.delete-recipe {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #e7e9e5;
+    background: #ffffff8c;
+    color: #849087;
+    font-size: 17px;
+    cursor: pointer
+}
+
+.empty-community {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 40px 25px;
+    border-radius: 22px;
+    text-align: center
+}
+
+.empty-community[hidden] {
+    display: none
+}
+
+.empty-community>span {
+    font-size: 27px;
+    color: #a8765d
+}
+
+.empty-community h3 {
+    font: 500 24px 'Playfair Display';
+    margin: 10px 0
+}
+
+.empty-community p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #7d8983
+}
+
+.share-section {
+    display: grid;
+    grid-template-columns: .72fr 1.28fr;
+    gap: 50px;
+    align-items: start;
+    background: #e9eee8;
+    padding: 90px max(calc((100vw - 1120px)/2), 6vw) 105px
+}
+
+.share-intro {
+    position: sticky;
+    top: 125px
+}
+
+.share-intro h2 {
+    font: 500 clamp(42px, 5vw, 62px)/1.05 'Playfair Display';
+    letter-spacing: -1.8px;
+    margin: 16px 0
+}
+
+.share-intro p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #77847c;
+    max-width: 320px
+}
+
+.share-mark {
+    font: italic 82px 'Playfair Display';
+    color: #a77961;
+    margin-top: 36px;
+    opacity: .65
+}
+
+.share-mark span {
+    font: normal 24px 'DM Sans';
+    vertical-align: top
+}
+
+.recipe-form {
+    padding: 28px;
+    border-radius: 22px;
+    display: grid;
+    gap: 17px
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+    color: #64736a;
+    font-size: 10px;
+    font-weight: 600
+}
+
+.field small {
+    font-size: 8px;
+    color: #99a39d;
+    font-weight: 400
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    border: 1px solid rgba(70, 91, 79, .12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .56);
+    padding: 12px 13px;
+    color: #2d3c34;
+    font: 400 11px 'DM Sans';
+    outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s
+}
+
+.field textarea {
+    resize: vertical;
+    line-height: 1.6;
+    min-height: 110px
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: #829d8a;
+    background: #fff;
+    box-shadow: 0 0 0 3px #cfe8dc70
+}
+
+.file-picker {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px dashed rgba(70, 91, 79, .28);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .4);
+    cursor: pointer;
+    transition: background .2s, border-color .2s
+}
+
+.file-picker:hover {
+    background: rgba(255, 255, 255, .76);
+    border-color: #829d8a
+}
+
+.file-picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none
+}
+
+.file-picker-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e6f0e9;
+    color: #526d5c;
+    font-size: 21px
+}
+
+.file-picker b,
+.file-picker small {
+    display: block
+}
+
+.file-picker b {
+    font-size: 10px;
+    color: #52645a
+}
+
+.file-picker small {
+    margin-top: 4px;
+    font-size: 8px;
+    color: #97a29b
+}
+
+.photo-preview {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    margin-top: 2px
+}
+
+.photo-preview[hidden] {
+    display: none
+}
+
+.photo-preview img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 13px;
+    border: 1px solid #ffffffd9;
+    box-shadow: 0 8px 24px #31483d14
+}
+
+.photo-preview button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 29px;
+    height: 29px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffffdf;
+    color: #293a33;
+    font-size: 18px;
+    cursor: pointer
+}
+
+.photo-url-field {
+    margin-top: 2px
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr .65fr .9fr;
+    gap: 12px
+}
+
+.submit-recipe {
+    border: 0;
+    cursor: pointer;
+    justify-self: start;
+    min-width: 190px
+}
+
+.form-footnote {
+    font-size: 9px;
+    line-height: 1.7;
+    color: #89948e;
+    margin: 0
+}
+
+.community-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 30;
+    transform: translate(-50%, 15px);
+    opacity: 0;
+    pointer-events: none;
+    padding: 13px 18px;
+    border-radius: 99px;
+    background: #293a33;
+    color: #fff;
+    font-size: 10px;
+    box-shadow: 0 15px 40px #20352a35;
+    transition: opacity .2s, transform .2s
+}
+
+.community-toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0)
+}
+
+.share-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(860px, calc(100vw - 40px));
+    height: fit-content;
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 24px;
+    overflow: hidden;
+    background: rgba(248, 250, 246, .94);
+    color: var(--ink);
+    box-shadow: 0 32px 100px #172a1d55;
+    animation: glass-open .24s ease-out both
+}
+
+.share-dialog[open] {
+    display: flex;
+    flex-direction: column
+}
+
+.share-dialog:not([open]) {
+    display: none
+}
+
+.share-dialog::backdrop {
+    background: #1c2b248a;
+    backdrop-filter: blur(9px);
+    animation: backdrop-open .2s ease-out both
+}
+
+.share-dialog .share-section {
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 38px 30px 26px;
+    grid-template-columns: .72fr 1.28fr;
+    gap: 28px;
+    background: radial-gradient(ellipse at 0 0, rgba(221, 238, 228, .5), transparent 42%), radial-gradient(ellipse at 100% 20%, rgba(243, 225, 210, .32), transparent 40%)
+}
+
+.share-dialog .share-intro {
+    position: relative;
+    top: auto;
+    align-self: center
+}
+
+.share-dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ffffffd9;
+    border-radius: 50%;
+    background: #ffffffdf;
+    color: #293a33;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+    transition: transform .2s, background .2s
+}
+
+.share-dialog-close:hover {
+    transform: rotate(90deg);
+    background: #fff
+}
+
+.share-dialog .recipe-form {
+    background: rgba(255, 255, 255, .55)
+}
+
+.share-dialog .recipe-form {
+    padding: 20px;
+    gap: 10px
+}
+
+.share-dialog .field {
+    gap: 5px
+}
+
+.share-dialog .field input,
+.share-dialog .field textarea,
+.share-dialog .field select {
+    padding: 8px 11px
+}
+
+.share-dialog .field textarea {
+    height: 82px;
+    min-height: 0;
+    resize: none;
+    line-height: 1.45
+}
+
+.share-dialog .file-picker {
+    min-height: 52px;
+    padding: 8px 12px
+}
+
+.share-dialog .file-picker-icon {
+    width: 30px;
+    height: 30px
+}
+
+.share-dialog .form-row {
+    gap: 9px
+}
+
+.share-dialog .submit-recipe {
+    min-height: 42px
+}
+
+.share-dialog .form-footnote {
+    font-size: 8px
+}
+
+.text-link.open-share-dialog {
+    border: 0;
+    background: transparent;
+    color: #526d5c;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    padding: 0 0 8px
+}
+
+.open-share-dialog.button {
+    border: 0
+}
+
+.text-link.open-share-dialog span {
+    margin-left: 12px
+}
+
+@media(max-width:800px) {
+    .community-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .share-section {
+        grid-template-columns: 1fr;
+        gap: 25px
+    }
+
+    .share-intro {
+        position: relative;
+        top: auto
+    }
+
+    .share-mark {
+        display: none
+    }
+}
+
+@media(max-width:800px) {
+    .share-dialog .share-section {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 48px 20px 18px
+    }
+
+    .share-dialog .share-intro {
+        display: none
+    }
+
+    .share-dialog .recipe-form {
+        padding: 16px;
+        gap: 8px
+    }
+
+    .share-dialog .field textarea {
+        height: 62px
+    }
+
+    .share-dialog .file-picker {
+        min-height: 44px
+    }
+}
+
+@media(max-width:600px) {
+    .community-nav nav {
+        display: none
+    }
+
+    .community-hero {
+        min-height: 430px;
+        padding: 145px 24px 55px
+    }
+
+    .community-hero h1 {
+        font-size: 57px;
+        letter-spacing: -2.8px
+    }
+
+    .community-glow {
+        right: -85px;
+        top: 150px;
+        width: 240px;
+        height: 240px
+    }
+
+    .community-content {
+        padding: 25px 15px 65px
+    }
+
+    .community-feed-head {
+        display: block
+    }
+
+    .local-note {
+        display: block;
+        margin-top: 12px
+    }
+
+    .community-feed-head h2 {
+        font-size: 25px
+    }
+
+    .community-grid {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+
+    .community-card-image {
+        height: 230px
+    }
+
+    .share-section {
+        padding: 65px 17px
+    }
+
+    .recipe-form {
+        padding: 19px 16px
+    }
+
+    .form-row {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .form-row .field:first-child {
+        grid-column: span 2
+    }
+
+    .empty-community {
+        padding: 30px 18px
+    }
+
+    .share-dialog {
+        width: calc(100vw - 20px);
+        height: fit-content;
+        max-height: calc(100dvh - 20px);
+        border-radius: 19px
+    }
+
+    .share-dialog .share-section {
+        padding: 48px 12px 12px;
+        gap: 8px
+    }
+
+    .share-dialog-close {
+        width: 32px;
+        height: 32px
+    }
+
+    .share-dialog .recipe-form {
+        padding: 12px;
+        gap: 7px
+    }
+
+    .share-dialog .field {
+        gap: 4px
+    }
+
+    .share-dialog .field input,
+    .share-dialog .field textarea,
+    .share-dialog .field select {
+        padding: 7px 9px;
+        font-size: 10px
+    }
+
+    .share-dialog .field textarea {
+        height: 54px
+    }
+
+    .share-dialog .form-footnote {
+        display: none
+    }
+}

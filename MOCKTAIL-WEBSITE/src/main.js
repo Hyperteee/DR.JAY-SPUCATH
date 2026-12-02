@@ -57,7 +57,7 @@ const recipeDetails = recipeData
 document.querySelector('#app').innerHTML = `
   <header class="nav glass">
     <a class="brand" href="#top" aria-label="Stillroom home"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a>
-    <nav><a href="#collection">The collection</a><a href="#ritual">Our ritual</a><a href="#about">About</a></nav>
+    <nav><a href="#collection">The collection</a><a href="/community.html">Community</a><a href="#ritual">Our ritual</a><a href="#about">About</a></nav>
     <a class="nav-cta" href="#collection">Explore recipes <span>↗</span></a>
   </header>
   <main id="top">
