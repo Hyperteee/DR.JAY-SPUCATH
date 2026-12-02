@@ -6,6 +6,7 @@ import './community.css'
 import defaultPhoto from './assets/mocktails/peach-bellini.jpg'
 
 const STORE_KEY = 'stillroom-community-recipes-v1'
+const baseUrl = import.meta.env.BASE_URL
 const app = document.querySelector('#community-app')
 const safeRead = () => {
   try {
@@ -32,9 +33,9 @@ let recipes = safeRead()
 
 app.innerHTML = `
   <header class="nav glass community-nav">
-    <a class="brand" href="/" aria-label="Stillroom home"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a>
-    <nav><a href="/">The collection</a><a class="current" href="/community.html">Community</a><a href="/#ritual">Our ritual</a></nav>
-    <a class="nav-cta" href="/#collection">Explore recipes <span>↗</span></a>
+    <a class="brand" href="${baseUrl}" aria-label="Stillroom home"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a>
+    <nav><a href="${baseUrl}">The collection</a><a class="current" href="${baseUrl}community.html">Community</a><a href="${baseUrl}#ritual">Our ritual</a></nav>
+    <a class="nav-cta" href="${baseUrl}#collection">Explore recipes <span>↗</span></a>
   </header>
   <main class="community-main">
     <section class="community-hero reveal-on-scroll is-visible">
@@ -226,5 +227,5 @@ if (sharedPayload) {
       }
     } else showToast('That recipe link is incomplete.')
   } catch { showToast('Could not read that recipe link.') }
-  history.replaceState({}, '', '/community.html')
+  history.replaceState({}, '', `${baseUrl}community.html`)
 }
