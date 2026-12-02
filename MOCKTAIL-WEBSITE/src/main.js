@@ -6,12 +6,12 @@ import recipeData from './recipes.json'
 import { recipeImages } from './recipe-images.js'
 
 const recipeTitles = [
-  'Love Mocktail - Perfect Drink Recipe for a Date','Non Alcoholic Chocolate Martini Mocktail','Pomegranate Mocktail - Flavorful and Healthy','Ginger Ale Mimosa Mocktail','Amazing Non Alcoholic Peach Bellini Mocktail','Pineapple Juice Mocktail Margarita','Ginger Beer Mocktail Recipe','Frozen Virgin Margarita Recipe','Holiday Mocktail Recipes','Blueberry Lime Mocktail','Refreshing Paloma Mocktail Recipe to Brighten Your Day','Malibu Barbie Drink','Blood Orange Mocktail',"Let’s Make Passion Fruit Mojito Mocktail",'Non Alcoholic Negroni Mocktail Recipe','Pumpkin Pie Martini Mocktail','Tasty Blueberry Beer Float','Raspberry Virgin Mojito Mocktail','Chocolate Mocktail - Easy Recipe','Virgin French 76 Mocktail','Refreshing Spritz Mocktail','Classic Mojito Mocktail Recipe: Easy and Refreshing','How to Make Easy Summer Sunrise Mocktail at Home?','Red Bull Mocktail Recipe','Best Easy Strawberry Daiquiri Mocktail','The Best Virgin Pina Colada Recipe Ever','Johnny Vegas Drink Recipe','Watermelon Margarita Mocktail','Blue Mocktail: Beautiful, Easy, and Refreshing','How To Make Matcha Mojito Mocktail in Only 10 Minutes','Green Cucumber Mocktail','Watermelon Mint Mocktail Recipe','Non Alcoholic Apple Pie Punch','Gingerbread Mocktail Martini','Espresso Martini Mocktail Recipe','«Black Mocktail» - Signature Collection','Virgin Miami Vice Drink Mocktail','Virgin French 75 Drink Recipe','Easy Non Alcoholic Mimosa Mocktail','Monaco Drink Mocktail - Non Alcoholic Recipe',
-  'Non Alcoholic Long Island Iced Tea Recipe','Billionaire’s Mocktail - The World’s Most Expensive Mocktail','Strawberry Cucumber Limeade Mocktail','«Virgin in The City» Mocktail – Signature Collection','Blue Long Island Mocktail Recipe','Cranberry Orange Mocktail','Frozen Mango Margarita Mocktail','Best Virgin Margarita Mocktail Recipe','Hurricane Drink - Fruity Mocktail Recipe','Roy Rogers Drink Recipe','Orange Creamsicle Shirley Temple Drink','Coquito Mocktail Recipe','Pimm’s Cup Mocktail','Virgin Vegas Bomb Shot Recipe','Best Mocktail Recipes for Kids','Mai Tai Mocktail Recipe','Blue Hawaiian Drink Recipe','Strawberry Basil Mocktail','Homemade Ginger Strawberry Lemonade','Non Alcoholic Eggnog Mocktail Recipe','Virgin Sidecar Mocktail Recipe','Virgin Manhattan Mocktail Recipe','Virgin Mint Julep Mocktail','Best Simple Mocktail Recipes','Sex on the Beach (Virgin) Recipe','Virgin Molotov Cocktail Drink','The Star’s Mocktail - The World’s Most Exclusive Mocktail','Fizzy Cherry Mocktail Recipe','Refreshing Hibiscus Mocktail Recipe','Cranberry Basil Sangria Mocktail','Virgin Vesper Drink Recipe','Ipanema Drink Recipe','Mocktail Bar Guide: All You Need to Know','Non-Alcoholic Cucumber Gimlet Mocktail','Virgin Tom Collins Mocktail','Cosmocktailian Mocktail - Signature Collection','Colorful Mocktails and Drinks','«New Fashioned» Drink – Signature Collection','«Hangoverfree» Mocktail - Signature Collection','Amazonia Mocktail',
-  '«Clean Mary» Mocktail - Signature Collection','Non Alcoholic Pink Whitney Drink to Make at Home','«Rooftop Illusion» Mocktail - Signature Collection','Virgin Blood Orange Spritzer Recipe','Non Alcoholic Honeydew Margarita Mocktail','Sweet Basil Cafe Mocktail','Spicy Honey Limeade'
+  'Love Mocktail - Perfect Drink Recipe for a Date', 'Non Alcoholic Chocolate Martini Mocktail', 'Pomegranate Mocktail - Flavorful and Healthy', 'Ginger Ale Mimosa Mocktail', 'Amazing Non Alcoholic Peach Bellini Mocktail', 'Pineapple Juice Mocktail Margarita', 'Ginger Beer Mocktail Recipe', 'Frozen Virgin Margarita Recipe', 'Holiday Mocktail Recipes', 'Blueberry Lime Mocktail', 'Refreshing Paloma Mocktail Recipe to Brighten Your Day', 'Malibu Barbie Drink', 'Blood Orange Mocktail', "Let’s Make Passion Fruit Mojito Mocktail", 'Non Alcoholic Negroni Mocktail Recipe', 'Pumpkin Pie Martini Mocktail', 'Tasty Blueberry Beer Float', 'Raspberry Virgin Mojito Mocktail', 'Chocolate Mocktail - Easy Recipe', 'Virgin French 76 Mocktail', 'Refreshing Spritz Mocktail', 'Classic Mojito Mocktail Recipe: Easy and Refreshing', 'How to Make Easy Summer Sunrise Mocktail at Home?', 'Red Bull Mocktail Recipe', 'Best Easy Strawberry Daiquiri Mocktail', 'The Best Virgin Pina Colada Recipe Ever', 'Johnny Vegas Drink Recipe', 'Watermelon Margarita Mocktail', 'Blue Mocktail: Beautiful, Easy, and Refreshing', 'How To Make Matcha Mojito Mocktail in Only 10 Minutes', 'Green Cucumber Mocktail', 'Watermelon Mint Mocktail Recipe', 'Non Alcoholic Apple Pie Punch', 'Gingerbread Mocktail Martini', 'Espresso Martini Mocktail Recipe', '«Black Mocktail» - Signature Collection', 'Virgin Miami Vice Drink Mocktail', 'Virgin French 75 Drink Recipe', 'Easy Non Alcoholic Mimosa Mocktail', 'Monaco Drink Mocktail - Non Alcoholic Recipe',
+  'Non Alcoholic Long Island Iced Tea Recipe', 'Billionaire’s Mocktail - The World’s Most Expensive Mocktail', 'Strawberry Cucumber Limeade Mocktail', '«Virgin in The City» Mocktail – Signature Collection', 'Blue Long Island Mocktail Recipe', 'Cranberry Orange Mocktail', 'Frozen Mango Margarita Mocktail', 'Best Virgin Margarita Mocktail Recipe', 'Hurricane Drink - Fruity Mocktail Recipe', 'Roy Rogers Drink Recipe', 'Orange Creamsicle Shirley Temple Drink', 'Coquito Mocktail Recipe', 'Pimm’s Cup Mocktail', 'Virgin Vegas Bomb Shot Recipe', 'Best Mocktail Recipes for Kids', 'Mai Tai Mocktail Recipe', 'Blue Hawaiian Drink Recipe', 'Strawberry Basil Mocktail', 'Homemade Ginger Strawberry Lemonade', 'Non Alcoholic Eggnog Mocktail Recipe', 'Virgin Sidecar Mocktail Recipe', 'Virgin Manhattan Mocktail Recipe', 'Virgin Mint Julep Mocktail', 'Best Simple Mocktail Recipes', 'Sex on the Beach (Virgin) Recipe', 'Virgin Molotov Cocktail Drink', 'The Star’s Mocktail - The World’s Most Exclusive Mocktail', 'Fizzy Cherry Mocktail Recipe', 'Refreshing Hibiscus Mocktail Recipe', 'Cranberry Basil Sangria Mocktail', 'Virgin Vesper Drink Recipe', 'Ipanema Drink Recipe', 'Mocktail Bar Guide: All You Need to Know', 'Non-Alcoholic Cucumber Gimlet Mocktail', 'Virgin Tom Collins Mocktail', 'Cosmocktailian Mocktail - Signature Collection', 'Colorful Mocktails and Drinks', '«New Fashioned» Drink – Signature Collection', '«Hangoverfree» Mocktail - Signature Collection', 'Amazonia Mocktail',
+  '«Clean Mary» Mocktail - Signature Collection', 'Non Alcoholic Pink Whitney Drink to Make at Home', '«Rooftop Illusion» Mocktail - Signature Collection', 'Virgin Blood Orange Spritzer Recipe', 'Non Alcoholic Honeydew Margarita Mocktail', 'Sweet Basil Cafe Mocktail', 'Spicy Honey Limeade'
 ]
 const recipes = recipeTitles.filter(name => recipeData[name])
-const esc = (s) => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const esc = (s) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const category = (name) => /mojito|mint|cucumber|basil|matcha|herb/i.test(name) ? 'Botanical' : /chocolate|martini|coffee|espresso|eggnog|coquito|pina colada/i.test(name) ? 'Creamy' : /spritz|mimosa|beer|fizz|soda|ginger ale/i.test(name) ? 'Sparkling' : /margarita|lime|lemon|paloma|orange|citrus|grapefruit/i.test(name) ? 'Citrus' : 'Fruit-forward'
 const seasonFor = (name) => {
   const text = `${name} ${(recipeData[name]?.ingredients || []).join(' ')}`.toLowerCase()
@@ -91,17 +91,17 @@ document.querySelector('#app').innerHTML = `
 `
 
 const popularBySeason = {
-  All: ['Classic Mojito Mocktail Recipe: Easy and Refreshing','Orange Creamsicle Shirley Temple Drink','Easy Non Alcoholic Mimosa Mocktail'],
-  Spring: ['Non-Alcoholic Cucumber Gimlet Mocktail','How To Make Matcha Mojito Mocktail in Only 10 Minutes','Green Cucumber Mocktail'],
-  Summer: ['Amazing Non Alcoholic Peach Bellini Mocktail','Refreshing Paloma Mocktail Recipe to Brighten Your Day','How to Make Easy Summer Sunrise Mocktail at Home?'],
-  Autumn: ['Pumpkin Pie Martini Mocktail','«Black Mocktail» - Signature Collection','«New Fashioned» Drink – Signature Collection'],
-  Winter: ['Pumpkin Pie Martini Mocktail','Non Alcoholic Eggnog Mocktail Recipe','Coquito Mocktail Recipe']
+  All: ['Classic Mojito Mocktail Recipe: Easy and Refreshing', 'Orange Creamsicle Shirley Temple Drink', 'Easy Non Alcoholic Mimosa Mocktail'],
+  Spring: ['Non-Alcoholic Cucumber Gimlet Mocktail', 'How To Make Matcha Mojito Mocktail in Only 10 Minutes', 'Green Cucumber Mocktail'],
+  Summer: ['Amazing Non Alcoholic Peach Bellini Mocktail', 'Refreshing Paloma Mocktail Recipe to Brighten Your Day', 'How to Make Easy Summer Sunrise Mocktail at Home?'],
+  Autumn: ['Pumpkin Pie Martini Mocktail', '«Black Mocktail» - Signature Collection', '«New Fashioned» Drink – Signature Collection'],
+  Winter: ['Pumpkin Pie Martini Mocktail', 'Non Alcoholic Eggnog Mocktail Recipe', 'Coquito Mocktail Recipe']
 }
 const renderFeatured = (season = 'All') => {
   const names = popularBySeason[season] || popularBySeason.All
   document.querySelector('#popular-eyebrow').textContent = season === 'All' ? 'MOST POPULAR · ALL SEASONS' : `SEASONAL FAVOURITES · ${season.toUpperCase()}`
   document.querySelector('#popular-title').textContent = season === 'All' ? 'All-time top 3 mocktails' : `Top 3 ${season} mocktails`
-  document.querySelector('#featured').innerHTML = names.map((name, i) => `<button class="feature-card reveal-on-scroll" data-name="${esc(name)}"><img src="${photoFor(name)}" alt="${esc(name)}"/><span class="feature-wash"></span><span class="rank-badge">TOP ${i+1}</span><span class="feature-meta"><small>${season === 'All' ? 'ALL SEASONS · FAMOUS MOCKTAILS' : `${season.toUpperCase()} · SEASONAL PICK`}</small><b>${esc(name)}</b><i>${flavorNotes(name).join(' · ')}</i></span></button>`).join('')
+  document.querySelector('#featured').innerHTML = names.map((name, i) => `<button class="feature-card reveal-on-scroll" data-name="${esc(name)}"><img src="${photoFor(name)}" alt="${esc(name)}"/><span class="feature-wash"></span><span class="rank-badge">TOP ${i + 1}</span><span class="feature-meta"><small>${season === 'All' ? 'ALL SEASONS · FAMOUS MOCKTAILS' : `${season.toUpperCase()} · SEASONAL PICK`}</small><b>${esc(name)}</b><i>${flavorNotes(name).join(' · ')}</i></span></button>`).join('')
   document.querySelectorAll('.feature-card').forEach((card, i) => {
     card.style.setProperty('--reveal-delay', `${i * 90}ms`)
     revealObserver?.observe(card)
@@ -114,11 +114,11 @@ const grid = document.querySelector('#recipes')
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const revealObserver = 'IntersectionObserver' in window && !prefersReducedMotion
   ? new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible')
-        revealObserver.unobserve(entry.target)
-      }
-    }), { threshold: 0.12, rootMargin: '0px 0px -28px 0px' })
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible')
+      revealObserver.unobserve(entry.target)
+    }
+  }), { threshold: 0.12, rootMargin: '0px 0px -28px 0px' })
   : null
 document.querySelectorAll('.section-heading,.season-panel,.toolbar,.featured-grid,.ritual,.about').forEach((item, index) => {
   item.classList.add('reveal-on-scroll')
@@ -133,7 +133,7 @@ const render = () => {
   const season = document.querySelector('.season-tab.active').dataset.season
   const results = recipes.filter(name => (selected === 'All' || category(name) === selected) && (season === 'All' || seasonFor(name) === season) && name.toLowerCase().includes(q))
   document.querySelector('#count').textContent = `${results.length} ${results.length === 1 ? 'recipe' : 'recipes'}`
-  grid.innerHTML = results.map(name => { const i = recipes.indexOf(name); const cat = category(name); const season = seasonFor(name); return `<article class="recipe-card" tabindex="0" data-name="${esc(name)}"><div class="card-image"><img loading="lazy" src="${photoFor(name)}" alt="${esc(name)}"><span class="tag">${seasonLabel(season)}</span><button class="save" aria-label="Save ${esc(name)}">♡</button></div><div class="card-copy"><small>${cat.toUpperCase()} · ${String(i+1).padStart(2,'0')}</small><h4>${esc(name)}</h4><p class="card-season">Category · ${seasonLabel(season)}</p><p class="card-flavor">${flavorNotes(name).join(' · ')}</p><span class="card-link">View ingredients & directions <b>↗</b></span></div></article>` }).join('')
+  grid.innerHTML = results.map(name => { const i = recipes.indexOf(name); const cat = category(name); const season = seasonFor(name); return `<article class="recipe-card" tabindex="0" data-name="${esc(name)}"><div class="card-image"><img loading="lazy" src="${photoFor(name)}" alt="${esc(name)}"><span class="tag">${seasonLabel(season)}</span><button class="save" aria-label="Save ${esc(name)}">♡</button></div><div class="card-copy"><small>${cat.toUpperCase()} · ${String(i + 1).padStart(2, '0')}</small><h4>${esc(name)}</h4><p class="card-season">Category · ${seasonLabel(season)}</p><p class="card-flavor">${flavorNotes(name).join(' · ')}</p><span class="card-link">View ingredients & directions <b>↗</b></span></div></article>` }).join('')
   grid.querySelectorAll('.recipe-card').forEach((card, index) => {
     card.classList.add('reveal-on-scroll')
     card.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 55}ms`)
@@ -184,5 +184,5 @@ if (heroArt && !prefersReducedMotion && window.matchMedia('(hover: hover) and (p
   })
 }
 dialog.querySelector('.close').addEventListener('click', () => dialog.close())
-dialog.addEventListener('click', e => { if(e.target === dialog) dialog.close() })
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
 render()
