@@ -1,4 +1,5 @@
 import './style.css'
+import './brand.css'
 import './recipe-details.css'
 import './glass-panels.css'
 import './motion.css'
@@ -33,13 +34,13 @@ let recipes = safeRead()
 
 app.innerHTML = `
   <header class="nav glass community-nav">
-    <a class="brand" href="${baseUrl}" aria-label="Stillroom home"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a>
+    <a class="brand" href="${baseUrl}" aria-label="DR.JAY SPUCATH home"><span class="brand-mark">D</span><span>DR.JAY SPUCATH<small>ZERO-PROOF CLUB</small></span></a>
     <nav><a href="${baseUrl}">The collection</a><a class="current" href="${baseUrl}community.html">Community</a><a href="${baseUrl}#ritual">Our ritual</a></nav>
     <a class="nav-cta" href="${baseUrl}#collection">Explore recipes <span>↗</span></a>
   </header>
   <main class="community-main">
     <section class="community-hero reveal-on-scroll is-visible">
-      <span class="eyebrow"><i></i> THE STILLROOM COMMUNITY</span>
+      <span class="eyebrow"><i></i> THE DR.JAY SPUCATH COMMUNITY</span>
       <h1>Good things<br><em>are better shared.</em></h1>
       <p>Post a favourite pour, pass it to a friend, and find something new from another home bar.</p>
       <button class="button dark open-share-dialog" type="button">Share your recipe <span>↓</span></button>
@@ -71,7 +72,7 @@ app.innerHTML = `
       </section>
     </dialog>
   </main>
-  <footer><a class="brand" href="${baseUrl}"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a><span>Made for the moments that matter.</span><a href="${baseUrl}#collection">Back to recipes ↑</a></footer>
+  <footer><a class="brand" href="${baseUrl}"><span class="brand-mark">D</span><span>DR.JAY SPUCATH<small>ZERO-PROOF CLUB</small></span></a><span>Made for the moments that matter.</span><a href="${baseUrl}#collection">Back to recipes ↑</a></footer>
   <dialog id="community-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="recipe-cover"><img id="community-dialog-image" alt=""><span class="recipe-cover-wash"></span><span class="recipe-cover-label">COMMUNITY · ZERO-PROOF RECIPE</span></div><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="community-dialog-season"></span><h2 id="community-dialog-title"></h2><span class="recipe-meta" id="community-dialog-meta"></span><div class="flavor-box"><span>Flavour notes</span><p id="community-dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="community-dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="community-dialog-directions"></ol></section></div></dialog>
   <div class="community-toast" id="community-toast" role="status" aria-live="polite"></div>
 `
@@ -151,7 +152,7 @@ const shareRecipe = async (id) => {
   url.search = ''
   url.searchParams.set('recipe', encodeRecipe(shareCopy))
   try {
-    if (navigator.share) await navigator.share({ title: recipe.title, text: `A mocktail recipe from Stillroom: ${recipe.title}`, url: url.toString() })
+    if (navigator.share) await navigator.share({ title: recipe.title, text: `A mocktail recipe from DR.JAY SPUCATH: ${recipe.title}`, url: url.toString() })
     else { await navigator.clipboard.writeText(url.toString()); showToast('Share link copied. Send it to a friend!') }
   } catch {
     try { await navigator.clipboard.writeText(url.toString()); showToast('Share link copied. Send it to a friend!') }

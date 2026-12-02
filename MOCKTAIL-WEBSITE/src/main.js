@@ -1,4 +1,5 @@
 import './style.css'
+import './brand.css'
 import './recipe-details.css'
 import './glass-panels.css'
 import './motion.css'
@@ -58,7 +59,7 @@ const recipeDetails = recipeData
 
 document.querySelector('#app').innerHTML = `
   <header class="nav glass">
-    <a class="brand" href="#top" aria-label="Stillroom home"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a>
+    <a class="brand" href="#top" aria-label="DR.JAY SPUCATH home"><span class="brand-mark">D</span><span>DR.JAY SPUCATH<small>ZERO-PROOF CLUB</small></span></a>
     <nav><a href="#collection">The collection</a><a href="${baseUrl}community.html">Community</a><a href="#ritual">Our ritual</a><a href="#about">About</a></nav>
     <a class="nav-cta" href="#collection">Explore recipes <span>↗</span></a>
   </header>
@@ -76,20 +77,20 @@ document.querySelector('#app').innerHTML = `
     </section>
     <section class="ticker" aria-label="Our promise"><div>ZERO PROOF <b>✳</b> FULL OF FLAVOUR <b>✳</b> ALWAYS ROOM FOR ONE MORE <b>✳</b> ZERO PROOF <b>✳</b> FULL OF FLAVOUR <b>✳</b> ALWAYS ROOM FOR ONE MORE <b>✳</b></div></section>
     <section id="collection" class="collection">
-      <div class="section-heading"><div><span class="eyebrow">THE STILLROOM INDEX · ${recipes.length} RECIPES</span><h2>Something lovely<br><em>is always pouring.</em></h2></div><p>Find a seasonal favourite, then mix it up at home with the full recipe.</p></div>
+      <div class="section-heading"><div><span class="eyebrow">THE DR.JAY SPUCATH INDEX · ${recipes.length} RECIPES</span><h2>Something lovely<br><em>is always pouring.</em></h2></div><p>Find a seasonal favourite, then mix it up at home with the full recipe.</p></div>
       <div class="season-panel glass"><span class="eyebrow">POURS FOR EVERY SEASON</span><div class="season-tabs" role="group" aria-label="Filter by season"><button class="season-tab active" data-season="All">All seasons</button><button class="season-tab" data-season="Spring"><span>✿</span> Spring</button><button class="season-tab" data-season="Summer"><span>☼</span> Summer</button><button class="season-tab" data-season="Autumn"><span>❧</span> Autumn</button><button class="season-tab" data-season="Winter"><span>❄</span> Winter</button></div><p id="season-caption">Explore every zero-proof recipe in the collection.</p></div>
       <div class="toolbar glass"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search a drink, fruit, or feeling…" aria-label="Search mocktail recipes"></label><div class="filters" role="group" aria-label="Filter recipes"><button class="filter active" data-filter="All">All flavours</button><button class="filter" data-filter="Fruit-forward">Fruit</button><button class="filter" data-filter="Citrus">Citrus</button><button class="filter" data-filter="Botanical">Botanical</button><button class="filter" data-filter="Sparkling">Sparkling</button><button class="filter" data-filter="Creamy">Creamy</button></div></div>
       <div class="featured-heading"><div><span class="eyebrow" id="popular-eyebrow">POPULAR PICKS · ALL SEASONS</span><h3 id="popular-title">Top 3 mocktails</h3></div><span>Ranked favourites</span></div>
       <div class="featured-grid" id="featured"></div>
       <div class="catalog-head"><div><span class="eyebrow">THE COMPLETE RECIPE INDEX</span><h3>Every pour, in one place</h3></div><span id="count" class="count">${recipes.length} recipes</span></div>
       <div class="recipe-grid" id="recipes"></div>
-      <p class="source-note">Recipe titles are indexed from Mocktail.net’s Mocktails collection. Recipe details are shown here in Stillroom.</p>
+      <p class="source-note">Recipe titles are indexed from Mocktail.net’s Mocktails collection. Recipe details are shown here at DR.JAY SPUCATH.</p>
     </section>
     <section class="ritual" id="ritual"><div class="ritual-image"></div><div class="ritual-copy"><span class="eyebrow">A SMALL, LOVELY RITUAL</span><h2>Make room<br>for the <em>moment.</em></h2><p>Choose something fresh. Find a glass you love. Add ice, a little garnish, and the people you want to be with. That's the whole recipe.</p><a href="#collection" class="text-link">Find your next favourite <span>↗</span></a></div></section>
-    <section class="about" id="about"><span class="eyebrow">A NOTE FROM THE STILLROOM</span><h2>Here’s to being <em>here.</em></h2><p>We believe the best drink is the one that lets you stay close to the moment. So we gathered a world of alcohol-free recipes—fruity, herbal, fizzy, familiar, surprising—and made them easy to find.</p><span class="signature">Pour slowly, live fully. <b>✳</b></span></section>
+    <section class="about" id="about"><span class="eyebrow">A NOTE FROM DR.JAY SPUCATH</span><h2>Here’s to being <em>here.</em></h2><p>We believe the best drink is the one that lets you stay close to the moment. So we gathered a world of alcohol-free recipes—fruity, herbal, fizzy, familiar, surprising—and made them easy to find.</p><span class="signature">Pour slowly, live fully. <b>✳</b></span></section>
   </main>
-  <footer><a class="brand" href="#top"><span class="brand-mark">S</span><span>stillroom<small>ZERO-PROOF CLUB</small></span></a><span>Made for the moments that matter.</span><span>Zero-proof recipe collection</span></footer>
-      <dialog id="recipe-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="recipe-cover"><img id="dialog-image" alt=""><span class="recipe-cover-wash"></span><span class="recipe-cover-label">STILLROOM · ZERO-PROOF RECIPE</span></div><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="dialog-category"></span><h2 id="dialog-title"></h2><span class="recipe-meta" id="dialog-meta"></span><div class="flavor-box"><span>รสชาติโดยประมาณ</span><p id="dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="dialog-directions"></ol></section></div></dialog>
+  <footer><a class="brand" href="#top"><span class="brand-mark">D</span><span>DR.JAY SPUCATH<small>ZERO-PROOF CLUB</small></span></a><span>Made for the moments that matter.</span><span>Zero-proof recipe collection</span></footer>
+      <dialog id="recipe-dialog" class="recipe-dialog"><button class="close" aria-label="Close dialog">×</button><div class="recipe-cover"><img id="dialog-image" alt=""><span class="recipe-cover-wash"></span><span class="recipe-cover-label">DR.JAY SPUCATH · ZERO-PROOF RECIPE</span></div><div class="dialog-content"><div class="dialog-heading"><span class="eyebrow" id="dialog-category"></span><h2 id="dialog-title"></h2><span class="recipe-meta" id="dialog-meta"></span><div class="flavor-box"><span>รสชาติโดยประมาณ</span><p id="dialog-flavor"></p></div></div><section class="recipe-section"><h3>Ingredients</h3><ul id="dialog-ingredients"></ul></section><section class="recipe-section directions-section"><h3>Directions</h3><ol id="dialog-directions"></ol></section></div></dialog>
 `
 
 const popularBySeason = {

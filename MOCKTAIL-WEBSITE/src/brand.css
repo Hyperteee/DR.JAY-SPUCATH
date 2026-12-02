@@ -1,0 +1,11 @@
+.brand {
+  font-size: 15px;
+  letter-spacing: -0.4px;
+}
+
+@media (max-width: 700px) {
+  .brand {
+    font-size: 12px;
+    letter-spacing: -0.25px;
+  }
+}
